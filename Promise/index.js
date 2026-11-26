@@ -1,17 +1,16 @@
-let myPromise= new Promise(function(Resolve,Reject){
+let myPromise=new Promise(function(resolve,reject){
     let state=true
     if(state){
-        Resolve("go")
+        resolve("done")
     }
     else{
-        Reject("not go")
+        reject("not done")
     }
 })
+myPromise.then((res)=>{
+    console.log(res)
+})
+.catch((err)=>{
+    console.log(err)
+})
 
-myPromise
-.then((result)=>{
-    console.log(result)
-})
-.catch((error)=>{
-    console.log(error)
-})
